@@ -48,7 +48,24 @@
     .nav-links { display: flex; gap: 2rem; list-style: none; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color .2s; }
     .nav-links a:hover { color: var(--white); }
-
+        /* BLINKING DOWNLOAD BUTTON */
+    .dl-btn {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: .6rem;
+      background: linear-gradient(135deg, #ff2d78, #c020f0, #ff2d78); background-size: 200% 200%;
+      color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem;
+      padding: .85rem 1.8rem; border-radius: 50px; margin-bottom: 1.6rem;
+      animation: dlGlow 1.2s ease-in-out infinite, dlBg 3s linear infinite, dlBounce 2.4s ease-in-out infinite;
+    }
+    .dl-btn::after {
+      content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: skewX(-20deg); animation: dlShine 2s ease-in-out infinite;
+    }
+    .dl-ic { display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,.25); align-items: center; justify-content: center; font-size: .9rem; }
+    @keyframes dlGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(255,45,120,.7), 0 0 18px rgba(255,45,120,.5); } 50% { box-shadow: 0 0 0 10px rgba(255,45,120,0), 0 0 34px rgba(255,45,120,.9); } }
+    @keyframes dlBg { to { background-position: 200% 0; } }
+    @keyframes dlShine { 0% { left: -60%; } 60%,100% { left: 130%; } }
+    @keyframes dlBounce { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.04); } }
     /* BUTTONS */
     .play-btn {
       display: inline-flex; align-items: center; gap: .85rem;
@@ -306,7 +323,7 @@
   <div class="glow glow-2"></div>
   <div class="hero-inner">
     <div>
-      <div class="badge">Made for India</div>
+      <a class="dl-btn js-play" href="#" target="_blank" rel="noopener"><span class="dl-ic">⬇</span> Download ChatMeet App</a>
       <h1>Apni bhasha mein,<br><span class="grad">apne andaaz mein</span><br>baat karo.</h1>
       <p class="hero-sub">The ultimate 18+ space for raw, uncensored chats with companions who match your wildest side—available anytime, no limits, no judgment.</p>
       <div class="hero-cta">
